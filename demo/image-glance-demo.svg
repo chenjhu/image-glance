@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="48" fill="url(#background)"/>
+  <circle cx="200" cy="180" r="92" fill="#ffffff" opacity="0.18"/>
+  <circle cx="1020" cy="570" r="150" fill="#ffffff" opacity="0.12"/>
+  <text x="600" y="320" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="86" font-weight="700" text-anchor="middle">Image Glance</text>
+  <text x="600" y="410" fill="#ffffff" opacity="0.86" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="40" text-anchor="middle">inline thumbnail preview</text>
+</svg>
