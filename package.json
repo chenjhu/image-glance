@@ -4,6 +4,14 @@
   "description": "Opt-in inline image thumbnails with hover and tap previews for Obsidian.",
   "main": "main.js",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenjhu/image-glance.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chenjhu/image-glance/issues"
+  },
+  "homepage": "https://github.com/chenjhu/image-glance#readme",
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
