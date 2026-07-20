@@ -162,15 +162,12 @@ export default class ImageGlancePlugin extends Plugin {
         continue;
       }
 
-      if (
-        candidate instanceof HTMLImageElement &&
-        candidate.parentElement?.closest(".image-embed")
-      ) {
+      if (candidate.instanceOf(HTMLImageElement) && candidate.parentElement?.closest(".image-embed")) {
         continue;
       }
 
       const image =
-        candidate instanceof HTMLImageElement
+        candidate.instanceOf(HTMLImageElement)
           ? candidate
           : candidate.querySelector<HTMLImageElement>("img");
       if (!image || !this.hasGlanceMarker(candidate, image)) {
@@ -317,18 +314,20 @@ export default class ImageGlancePlugin extends Plugin {
     thumbnail.classList.add("image-glance-active");
 
     const doc = thumbnail.ownerDocument;
-    const preview = doc.createElement("div");
-    preview.className = "image-glance-preview";
-    preview.setAttribute("role", "img");
-    preview.setAttribute("aria-label", sourceImage.alt || "Image preview");
-    preview.style.visibility = "hidden";
-
-    const image = doc.createElement("img");
-    image.className = "image-glance-preview-image";
-    image.alt = sourceImage.alt;
-    image.src = sourceImage.currentSrc || sourceImage.src;
-    preview.appendChild(image);
-    doc.body.appendChild(preview);
+    const preview = doc.body.createDiv({
+      cls: "image-glance-preview",
+      attr: {
+        role: "img",
+        "aria-label": sourceImage.alt || "Image preview"
+      }
+    });
+    const image = preview.createEl("img", {
+      cls: "image-glance-preview-image",
+      attr: {
+        alt: sourceImage.alt,
+        src: sourceImage.currentSrc || sourceImage.src
+      }
+    });
 
     this.previewEl = preview;
     const position = (): void => this.positionPreview(thumbnail);
@@ -363,9 +362,9 @@ export default class ImageGlancePlugin extends Plugin {
     }
     top = Math.max(edge, top);
 
-    this.previewEl.style.left = `${left}px`;
-    this.previewEl.style.top = `${top}px`;
-    this.previewEl.style.visibility = "visible";
+    this.previewEl.style.setProperty("--image-glance-preview-left", `${left}px`);
+    this.previewEl.style.setProperty("--image-glance-preview-top", `${top}px`);
+    this.previewEl.classList.add("image-glance-preview-ready");
   }
 
   private readonly hidePreview = (): void => {
@@ -420,7 +419,6 @@ class ImageGlanceSettingTab extends PluginSettingTab {
       .addSlider((slider) =>
         slider
           .setLimits(16, 64, 2)
-          .setDynamicTooltip()
           .setValue(this.plugin.settings.thumbnailSize)
           .onChange(async (value) => {
             this.plugin.settings.thumbnailSize = value;
@@ -434,7 +432,6 @@ class ImageGlanceSettingTab extends PluginSettingTab {
       .addSlider((slider) =>
         slider
           .setLimits(320, 1000, 20)
-          .setDynamicTooltip()
           .setValue(this.plugin.settings.previewWidth)
           .onChange(async (value) => {
             this.plugin.settings.previewWidth = value;
@@ -448,7 +445,6 @@ class ImageGlanceSettingTab extends PluginSettingTab {
       .addSlider((slider) =>
         slider
           .setLimits(240, 800, 20)
-          .setDynamicTooltip()
           .setValue(this.plugin.settings.previewHeight)
           .onChange(async (value) => {
             this.plugin.settings.previewHeight = value;
@@ -462,7 +458,6 @@ class ImageGlanceSettingTab extends PluginSettingTab {
       .addSlider((slider) =>
         slider
           .setLimits(0, 16, 1)
-          .setDynamicTooltip()
           .setValue(this.plugin.settings.borderRadius)
           .onChange(async (value) => {
             this.plugin.settings.borderRadius = value;

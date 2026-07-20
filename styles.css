@@ -64,6 +64,8 @@ body.image-glance-enabled {
 
 .image-glance-preview {
   position: fixed;
+  inset-inline-start: var(--image-glance-preview-left, 0);
+  top: var(--image-glance-preview-top, 0);
   z-index: var(--layer-popover, 1000);
   display: flex;
   align-items: center;
@@ -78,7 +80,12 @@ body.image-glance-enabled {
   background: var(--background-primary);
   box-shadow: var(--shadow-l);
   box-sizing: border-box;
+  visibility: hidden;
   animation: image-glance-preview-in 100ms ease-out;
+}
+
+.image-glance-preview.image-glance-preview-ready {
+  visibility: visible;
 }
 
 .image-glance-preview-image {

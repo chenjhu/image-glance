@@ -1,7 +1,7 @@
 {
   "id": "image-glance",
   "name": "Image Glance",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "minAppVersion": "1.6.0",
   "description": "Shows marked images as compact inline thumbnails with a larger hover or tap preview.",
   "author": "chenjhu",

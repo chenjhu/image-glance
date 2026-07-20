@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+- Fixes automated review feedback by moving preview visibility and position
+  state out of direct static style assignments.
+- Uses Obsidian DOM helper APIs for preview and thumbnail elements.
+- Declares CodeMirror packages used by the Live Preview extension.
+- Adds GitHub artifact attestations for release assets.
+
 ## 0.2.2
 
 - Adds opt-in thumbnail rendering for marked wiki and Markdown image embeds.

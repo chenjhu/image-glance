@@ -6,7 +6,10 @@ on:
       - '[0-9]*.[0-9]*.[0-9]*'
 
 permissions:
+  attestations: write
   contents: write
+  artifact-metadata: write
+  id-token: write
 
 jobs:
   release:
@@ -33,6 +36,14 @@ jobs:
           test -f main.js
           test -f manifest.json
           test -f styles.css
+
+      - name: Generate artifact attestations
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
 
       - name: Create GitHub release
         env:

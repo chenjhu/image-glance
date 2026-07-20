@@ -11,21 +11,26 @@ const BLOCKED_EVENTS = [
 ] as const;
 
 export function createThumbnailElement(
-  doc: Document,
+  _doc: Document,
   source: string,
   alt: string
 ): HTMLSpanElement {
-  const thumbnail = doc.createElement("span");
-  thumbnail.className = IMAGE_GLANCE_CLASS;
-  thumbnail.setAttribute("role", "img");
-  thumbnail.setAttribute("aria-label", alt || "Image preview");
+  const thumbnail = createSpan({
+    cls: IMAGE_GLANCE_CLASS,
+    attr: {
+      role: "img",
+      "aria-label": alt || "Image preview"
+    }
+  });
 
-  const image = doc.createElement("img");
-  image.className = IMAGE_GLANCE_IMAGE_CLASS;
-  image.src = source;
-  image.alt = alt;
+  const image = thumbnail.createEl("img", {
+    cls: IMAGE_GLANCE_IMAGE_CLASS,
+    attr: {
+      src: source,
+      alt
+    }
+  });
   image.draggable = false;
-  thumbnail.appendChild(image);
 
   const blockInteraction = (event: Event): void => {
     event.preventDefault();

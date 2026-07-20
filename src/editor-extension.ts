@@ -111,7 +111,7 @@ const nativeBlockDecorator = ViewPlugin.fromClass(
         this.view.dom.querySelectorAll<HTMLElement>(".image-embed")
       );
       nativeEmbeds.forEach((embed) => {
-        const image = embed.querySelector("img") as HTMLImageElement | null;
+        const image = embed.querySelector<HTMLImageElement>("img");
         const marker = embed.getAttribute("alt") ?? image?.alt ?? "";
         const marked = /(?:^|\|)glance$/i.test(marker.trim());
         embed.classList.toggle(IMAGE_GLANCE_CLASS, marked);
